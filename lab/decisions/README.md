@@ -8,7 +8,9 @@ If a new decision changes an old one, update the old record's Status, and its te
 
 | # | Title | Status | Date |
 |---|---|---|---|
-| 0001 | [File-based memory workflow](0001-file-based-memory-workflow.md) | active | 2026-10-13 |
+| 0001 | [File-based memory workflow](0001-file-based-memory-workflow.md) | active (amended: experiments are never deleted) | 2026-10-13 |
+| 0002 | [Branch policy: work on develop, publish from main](0002-branch-policy-develop-main.md) | active | 2026-10-13 |
+| 0003 | [Remove the legacy site from the repo](0003-remove-legacy-site.md) | active | 2026-10-13 |
 
 ## Template
 

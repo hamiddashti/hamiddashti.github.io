@@ -1,5 +1,5 @@
 # 0001 — File-based memory workflow
-**Date:** 2026-10-13 · **Status:** active
+**Date:** 2026-10-13 · **Status:** active (amended 2026-10-13, see the end)
 
 ## Context
 Work on the site happens in separate sessions, and each time the owner and an AI assistant pick it up again. With no written state, every session starts by re-reading the repo, and the reasons behind earlier changes get lost.
@@ -27,7 +27,7 @@ What changed from the research template:
 | `lab/theory/`, `lab/literature/` | Dropped | No method derivations. The publication list is site content, tracked in DATA.md |
 | RESULTS rows for figures | RESULTS rows for changes that went live | For a website, the result is what visitors see |
 | One config module for paths | Relative paths in the pages; `scripts/config.py` once scripts exist | No code reads paths yet |
-| `.gitignore` of `*.html *.pdf *.png …` | Only inside `experiments/` | Site pages, the CV and images are tracked content |
+| `.gitignore` of `*.html *.pdf *.png …` | Only screenshots and photo exports inside `experiments/` (SVGs there are tracked) | Site pages, the CV and images are tracked content; experiment SVGs are the user's source work |
 | "The human submits costly jobs" | "The human pushes to `main`" | Pushing `main` publishes the site |
 | `repro-check`, `math-review` agents | `site-check`, `content-check` | Here, what breaks is links, assets, the build and consistency of the content |
 | `/promote light` = a reproducibility notebook | light = a contained change to an existing page; deep = a structural change (new page, shared template, script) | Same purpose: move a trial from its sandbox into the live site cleanly |
@@ -41,3 +41,9 @@ What changed from the research template:
 - `_config.yml` keeps the notes off the website. Whether they can be read on github.com depends on the repo's visibility. The repo was public when this record was written; the user made it private the same day, which took the site offline (see STATE.md). If the repo goes public again, the notes will be visible on github.com, so don't write anything private in them.
 - Any new root-level workflow file must be added to `exclude:` in `_config.yml`. `continuity-check` verifies this.
 - If the site moves to a generator (Jekyll layouts, Hugo, Quarto), revisit the table above in a new record that amends this one.
+
+## Amendment (2026-10-13): experiments are never deleted
+- **What happened:** I deleted `experiments/2026-10-13-banner/` right after promoting it. It had never been committed, so git couldn't restore it, and it had to be rebuilt from the promoted copies. The user objected: "keep those from now on!"
+- **The rule now:** an experiment folder stays after promotion. Only its `NOTES.md` Outcome changes. Commit it, and track its SVGs.
+- **Visual work:** happens in one experiment folder with its own `index.html`, which the user opens in VS Code. Small text and data fixes can go straight into the root files.
+- **Where the rule is written:** the `/promote` command, `experiments/README.md` and CLAUDE.md.

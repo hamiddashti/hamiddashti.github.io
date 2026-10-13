@@ -1,59 +1,46 @@
 # ROADMAP
 
-**Goal:** a simple, professional academic site for other academics. Within one screen a visitor should grasp what Hamid works on, and reach the main papers, the CV and the projects in one click. The user's priority is the design (2026-10-13). Each item names the file and the fix. Tick items here and log the work in the notebook.
+**Goal:** a simple, professional academic site for other academics. Within one screen a visitor should grasp what Hamid works on, and reach the main papers, the CV and the projects in one click. Keep the current design and improve it step by step; the user picks emphasis themselves. Tick items here and log the work in the notebook.
 
 ## M0 — Workflow setup ✔ (2026-10-13)
-File-based memory, plus a `_config.yml` that keeps the notes off the live site. See [[0001-file-based-memory-workflow]].
+File-based memory, plus `_config.yml` keeping the notes off the site: [[0001-file-based-memory-workflow]]. Branch policy: [[0002-branch-policy-develop-main]].
 
-## M1 — Get the site back online
-- [x] Repo made public again (2026-10-13).
-- [ ] Re-enable Pages. The API still reports `has_pages: false`, and the site returns 404. In Settings → Pages, choose Deploy from a branch: `main`, `/ (root)`.
+## M1 — Site back online ✔ (2026-10-13)
+- [x] Repo made public again and Pages re-enabled. Builds run from `main`.
 
-## M1b — Update the text from the new CV (Sep 2026) ✔ (2026-10-13, uncommitted)
-- [x] `index.html`: new title (Geospatial Computational Scientist), tags, About, Research and Skills text taken from the CV.
-- [x] `data/publications.json`:
-  - Annual Review is now published, with a DOI.
-  - Two titles corrected.
-  - The food-systems paper is now a bioRxiv preprint.
-  - Volume and pages added from the CV.
-- [x] `publications.html`: shows the volume and pages. The filters are now All / Published / Preprints, since nothing is "in press" or "submitted" any more.
-- [x] Footer email is hdashti@uchicago.edu on all four pages.
+## M1b — Text from the Sep 2026 CV ✔ (2026-10-13, live in 24bb249)
+- [x] `index.html`: title, tags, About, Research.
+- [x] `data/publications.json`: Annual Review published, two titles corrected, bioRxiv preprint, `volume` field. Two records corrected from publisher data.
+- [x] `publications.html`: shows volume and pages; filters are All / Published / Preprints. Footer email is UChicago on all pages.
 
 ## M2 — Clean up
-- [x] Removed the old site (`_backup/`, `pages/`, `styles/`), plus `images/tmp.jpg` and `files/Resume.pdf` (2026-10-13, on `develop`, not committed yet).
-- [x] Untracked `.DS_Store` (2026-10-13, same change).
-- [x] Footer email unified to hdashti@uchicago.edu (M1b).
-- [x] Bio typos fixed by the CV-based rewrite (M1b).
+- [x] Legacy site, `tmp.jpg` and `Resume.pdf` removed; `.DS_Store` untracked: [[0003-remove-legacy-site]].
 - [ ] `README.md` is two lines. Say what the repo is and how to preview it.
+- [ ] Unused images: `images/banner-earth-animated.svg`, `images/banner-boreal.svg`, `images/profile_resized.jpeg` (3.1 MB). Delete or keep? (the user's call)
 
 ## M3 — Clean up and format the current design (the user's priority)
-The user keeps the current design (2026-10-13). They rejected the reference sites and the mockup in `experiments/2026-10-13-homepage-redesign/` (dead end). The formatting items are still to be agreed with the user:
-- [x] Homepage: Skills section removed. "Selected Publications" now shows the records marked `"selected": true` in `data/publications.json` (6 first-author papers). The card markup is shared between both pages in `js/pubs.js` (2026-10-13, uncommitted).
-- [x] Banner (2026-10-13): forested ridges, satellite with imaging swath, and an ESM/IAM wiring diagram. Built in an experiment, hand-edited by the user in Inkscape, promoted to `images/banner-earth.svg`. Maroon accent palette and photo overlapping the banner.
-- [ ] Remove the now-unused `.skills-grid` rule from `css/style.css`.
-- [ ] Inline `style=` attributes into classes in `css/style.css`.
-- [ ] Publications:
-  - the owner's name in bold
-  - [x] badge only for non-published entries; the "Published" label is removed everywhere (2026-10-13, uncommitted)
-  - no renumbering when filtered (`publications.html:103`)
-- [ ] Projects: real content from the user, then put Projects back in the nav.
+- [x] Headshot photo (`images/headshot-480.jpg`, 42 KB).
+- [x] Skills replaced by Selected Publications (`"selected": true` records), with card markup shared in `js/pubs.js`.
+- [x] No "Published" label; only non-published entries get a badge.
+- [x] Banner: forested ridges, a modern ESM/IAM diagram and a satellite with its swath. It's the user's Inkscape master, `images/banner-earth.svg`; history is in `experiments/2026-10-13-banner/`. Maroon accent, and the photo overlaps the banner.
+- [x] About rewritten in the user's words, with the user's own bold choices. Research citations link to their papers. No em dashes on the site.
+- [ ] The hero summary line under the name repeats the first About sentence. Shorten or replace it.
+- [ ] Publications: the owner's name in author lists. Propose it to the user (it's emphasis). Filtered lists shouldn't renumber (`publications.html`, `pubCardHtml(p, i + 1)`).
 - [ ] Page description, link-preview (Open Graph) tags and a favicon.
-- [x] Photo: replaced with the user's headshot, cropped to a 480 px square (`images/headshot-480.jpg`, 42 KB). The original `images/headshot.jpeg` is kept. The old `images/profile_resized.jpeg` (3.1 MB) is now unused (2026-10-13).
-- [ ] Shared head, nav and footer: copied into each page vs. Jekyll `_includes`. Needs a decision record.
+- [ ] Inline `style=` attributes → classes in `css/style.css`. Remove the unused `.skills-grid` rule.
+- [ ] Projects: real content from the user, then put Projects back in the nav.
+- [ ] Shared head, nav and footer: copied into each page, or Jekyll `_includes`. Needs a decision record.
 
-## M4 — Content accuracy (website only; the user doesn't want CV details pursued)
-- [x] One Earth paper is now a bioRxiv 2025 preprint, matching the CV (M1b).
-- [x] Annual Review of Plant Biology is published: 77, 529–560, with a DOI (M1b).
-- [x] "Unrevealing…" title now matches the CV (M1b).
-- [x] JSTARS paper corrected from Crossref: year 2012, full title, DOI. Preprint co-author corrected to Luo, M. from bioRxiv (2026-10-13).
-- [ ] The author-list style is mixed: some use "&" before the last author, some use "et al.".
+## M4 — Content accuracy (website only; take the CV as given)
+- [x] Publication records match the CV, apart from the corrections from publisher data listed in DATA.md.
+- [ ] The author-list style is mixed: some lists use "&" before the last author, some use "et al.".
 - [ ] `data/projects.json`:
-  - "Interactive Map — Example" is a placeholder card.
-  - The dryland card's "View Paper" URL is empty, though the paper is in publications.json (10.3390/rs11182141).
+  - "Interactive Map: Example" is a placeholder card.
+  - The dryland card's paper link is empty, though the paper is 10.3390/rs11182141.
   - The "GitHub" buttons point to the profile, not to repos.
-- [ ] Project images: `images/satellite-remote-sensing.jpg` looks like stock clip-art, and its source and license are unknown (DATA.md).
+- [ ] Project image `images/satellite-remote-sensing.jpg` looks like stock clip-art, and its source and license are unknown.
 
 ## M5 — Speed and discoverability
-- [ ] The publication lists appear only after JavaScript runs. Crawlers that don't run JS, and visitors with JS off, see none. Option: put the lists in the HTML at build time (Jekyll) or with a small script.
-- [ ] None of the 8 `target="_blank"` links (2 of them in the JS templates) have `rel="noopener"`. The mockup avoids new tabs.
+- [ ] The publication lists appear only after JavaScript runs, so crawlers that don't run JS see none. Option: render them into the HTML (Jekyll or a small script).
+- [ ] `target="_blank"` links: the Research citations have `rel="noopener"`; the social buttons and the publication cards don't yet.
 - [ ] There is no `404.html`.
