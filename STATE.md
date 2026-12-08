@@ -1,12 +1,13 @@
 # STATE — rolling status
-**Last updated:** 2026-10-13 · **Commit:** 57b1bba (live; this wrap-up's notes commit comes on top) · **Branch:** develop
+**Last updated:** 2026-12-08 · **Commit:** 46f4533 (site live at 57b1bba; this session's changes are uncommitted until the wrap-up commit) · **Branch:** develop
+**Vault note:** `/Users/hamiddashti/ObsidianVault/Projects/Personal/Personal website/index.md`
 
 ## Current focus
 The rebuilt homepage is live: banner, new About in the user's words, Selected Publications, Research citations linked. Next is the remaining formatting (ROADMAP M3) and real Projects content.
 
 ## Next session — start here
 1. Run `/catch-up`. Check the site: `curl -s -o /dev/null -w "%{http_code}\n" https://hamiddashti.github.io/` should print 200.
-2. Ask the user about the open decisions below. Unused images and the hero summary line are quick.
+2. Check the Personal website row shows on the vault Dashboard (not yet verified in Obsidian). Then ask the user about the open decisions below. Unused images and the hero summary line are quick.
 3. ROADMAP M3 formatting. **Propose, don't apply, any emphasis**: the user chooses bold themselves.
    - the owner's name in publication author lists
    - favicon and link-preview (Open Graph) tags
@@ -16,13 +17,11 @@ The rebuilt homepage is live: banner, new About in the user's words, Selected Pu
 5. For visual changes, use one experiment folder with its own `index.html` (for example `/new-experiment <slug>`). Never delete experiments; mark them promoted.
 
 ## What changed this session
-- Set up the workflow files: [[0001-file-based-memory-workflow]]. Branch policy develop → main: [[0002-branch-policy-develop-main]].
-- Removed the legacy site: [[0003-remove-legacy-site]]. The site went offline after the repo was made private; it is public again and Pages is re-enabled.
-- Text from the Sep 2026 CV, plus publication fixes. The headshot replaced the old photo.
-- Homepage: Skills replaced by Selected Publications (`selected` field, `js/pubs.js`). The "Published" labels are gone, and the accent colour is now maroon.
-- Banner: built in `experiments/2026-10-13-banner/`. The user iterated in Inkscape (an animated version, then "too 90s", then a modern static one). Live is the user's static `images/banner-earth.svg` at a 54% crop.
-- About rewritten in the user's words, from their research statements. Research citations link to the papers, and the site has no em dashes.
-- Notes, decisions, RESULTS rows and the notebook entry are written (lab/notebook/2026-10.md).
+- Site unchanged (still live at 57b1bba). This session set up the project pipeline with the Obsidian vault.
+- Vault note created: `Projects/Personal/Personal website/index.md` (path on line 3). Its Dashboard row reads `next_action` and `last_touched`.
+- New user-level commands: `~/.claude/commands/wrap-up.md` (updates STATE.md, then the vault note) and `link-project.md`. The repo's own wrap-up now has a "Vault sync" step.
+- Vault Log entries use one shape: Main goal, Done, Next step. Outcomes only; detail stays here and in the notebook.
+- Earlier sessions' work is in `lab/notebook/2026-10.md`.
 
 ## Open decisions (the user's)
 - Unused images: `images/banner-earth-animated.svg`, `images/banner-boreal.svg`, `images/profile_resized.jpeg` (3.1 MB). Delete, or keep?
@@ -43,4 +42,9 @@ ROADMAP.md: M3 cleanup and formatting → M4 content accuracy (projects.json, au
 - Banner experiment and its history: experiments/2026-10-13-banner/NOTES.md
 - Notebook: lab/notebook/2026-10.md (entry 2026-10-13)
 - Decisions: lab/decisions/README.md · [[0001-file-based-memory-workflow]] · [[0002-branch-policy-develop-main]] · [[0003-remove-legacy-site]]
+- Vault: note path on line 3; `~/.claude/commands/wrap-up.md`, `link-project.md`. Vault rules: `/Users/hamiddashti/ObsidianVault/CLAUDE.md`.
+- Notebook: lab/notebook/2026-12.md (entry 2026-12-08)
 - Live-change log: results/RESULTS.md · Content sources: DATA.md · Fix list: ROADMAP.md
+
+## From vault
+
